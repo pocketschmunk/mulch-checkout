@@ -45,7 +45,7 @@
       quantity: 1,
       returnUrl: checkoutUrl(code, origin),
       metadata: { source: 'mulch-branded-checkout', plan_code: code,
-        usage_fee_notice: '0.5%_processed_client_store_revenue_including_tax_separate_billing' },
+        usage_fee_notice: '2.8%_below_50000_USD_1.5%_from_50000_0.5%_from_250000_lifetime_Mulch_gross_per_store_tax_inclusive_before_processor_deductions_whole_crossing_payment_lower_earned_rates_never_increase_separate_subscription_processor_fees_no_activation' },
       onComplete, onLoadingChange
     };
     const handle = factory().checkout.create(options);

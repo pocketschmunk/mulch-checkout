@@ -6,6 +6,8 @@ import { publicConfig } from '../server.js';
 const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
 const core = await readFile(new URL('../public/assets/checkout-core.js', import.meta.url), 'utf8');
 const site = await readFile(new URL('../public/assets/checkout.js', import.meta.url), 'utf8');
+const feeDisclosure = 'Mulch’s per-sale fee is 2.8% below $50,000, 1.5% from $50,000, and 0.5% from $250,000 in lifetime Mulch-processed gross per store. The full payment, including tax and before processor deductions, counts toward the fee and thresholds. The entire payment that reaches a threshold uses the lower rate; earned rates never increase. These fees are separate from your monthly subscription and Whop processing fees. Purchasing a subscription does not activate merchant-customer payment processing or per-sale fee collection.';
+const feeMetadata = '2.8%_below_50000_USD_1.5%_from_50000_0.5%_from_250000_lifetime_Mulch_gross_per_store_tax_inclusive_before_processor_deductions_whole_crossing_payment_lower_earned_rates_never_increase_separate_subscription_processor_fees_no_activation';
 const tick = () => new Promise(resolve => setTimeout(resolve, 10));
 async function boot(search = '?plan=standard', sdk = true) {
   const dom = new JSDOM(html, { url: `https://pay.mulchcheckout.com/${search}`, runScripts: 'outside-only' });
@@ -30,7 +32,9 @@ test('headline, exact selected price and disclosure render; no SDK request befor
   try {
     assert.ok(state.doc.body.textContent.includes('Your money, when you need it'));
     assert.equal(state.doc.querySelector('[data-summary-price]').textContent, '$150.00');
-    assert.ok(state.doc.body.textContent.includes('0.5%'));
+    assert.equal(state.doc.querySelector('.usage-note p').textContent, feeDisclosure);
+    assert.equal(state.doc.querySelector('.usage-rate').textContent, '2.8%–0.5%');
+    assert.ok(!state.doc.body.textContent.includes('0.5% of every dollar'));
     assert.equal(state.doc.querySelector('[data-continue]').disabled, true);
     assert.equal(state.captured.length, 0);
     assert.equal(state.doc.querySelector('script[data-mulch-whop-sdk]'), null);
@@ -43,6 +47,12 @@ test('consent opens correct plan; repeat submit does not mount another checkout'
     assert.equal(state.captured.length, 1);
     assert.equal(state.captured[0].options.plan, 'plan_HchAp18dt8rm5');
     assert.equal(state.captured[0].options.returnUrl, 'https://pay.mulchcheckout.com/?plan=premium');
+    assert.equal(state.captured[0].options.quantity, 1);
+    assert.equal(state.captured[0].options.metadata.source, 'mulch-branded-checkout');
+    assert.equal(state.captured[0].options.metadata.plan_code, 'premium');
+    assert.equal(state.captured[0].options.metadata.usage_fee_notice, feeMetadata);
+    assert.equal(state.doc.querySelector('.usage-note p').textContent, feeDisclosure);
+    assert.ok(!('application_fee_amount' in state.captured[0].options));
     open(state); await tick(); assert.equal(state.captured.length, 1);
   } finally { state.dom.window.close(); }
 });
