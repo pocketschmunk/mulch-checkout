@@ -17,7 +17,6 @@
     const readSaved = () => { try { return sessionStorage.getItem(storageKey) === 'reported'; } catch { return false; } };
     const save = reported => { try { if (reported) sessionStorage.setItem(storageKey, 'reported'); else sessionStorage.removeItem(storageKey); } catch { /* Provider return still shows its status. */ } };
     function controls() {
-      all('[data-plan-select]').forEach(button => { button.disabled = busy || locked; button.setAttribute('aria-pressed', String(button.dataset.planSelect === selected)); });
       all('[data-continue]').forEach(button => { button.disabled = busy || locked || Boolean(checkout) || !config || !selected || !form.elements.acknowledge.checked; button.setAttribute('aria-busy', String(busy)); });
       all('[data-retry-whop]').forEach(button => { button.hidden = !checkout || locked; button.disabled = busy; });
     }
@@ -97,10 +96,8 @@
       finally { busy = false; controls(); }
     });
     document.addEventListener('click', event => {
-      const plan = event.target.closest('[data-plan-select]');
       const close = event.target.closest('[data-retry-whop]');
       const review = event.target.closest('[data-review-again]');
-      if (plan && !busy && !locked && config) { try { select(plan.dataset.planSelect); } catch (error) { status(error.message, true); } }
       if (close && !busy && !locked) { destroy(); controls(); status('Form closed. Check Whop for any completed payment before opening it again.'); }
       if (review && !busy) {
         destroy(); locked = false; save(false); form.hidden = false;
@@ -134,7 +131,7 @@
       }
       const params = new URLSearchParams(window.location.search);
       const code = params.has('plan') ? params.get('plan') : 'standard';
-      try { select(code); } catch (error) { status(error.message, true); }
+      try { select(code); } catch (error) { all('[data-plan-status]').forEach(node => { node.textContent = ''; }); status(error.message, true); }
       const notice = core.returnNotice(window.location.search);
       if (notice || readSaved()) showNotice(notice || { title: 'Check your previous payment step', message: 'A previous checkout reported an outcome. Check your Whop receipt and subscription before attempting another payment. No service access is activated by this page.' });
     } catch (error) { status(error.message || 'Checkout configuration is unavailable.', true); }

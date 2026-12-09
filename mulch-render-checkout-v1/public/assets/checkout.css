@@ -78,26 +78,10 @@ h1 { max-width: 540px; margin: 24px 0 20px; font-size: clamp(44px, 4.55vw, 64px)
 .step-current .step-number { background: #eaf0ff; }
 .step-connector { width: 32px; height: 1px; background: #dce2eb; }
 .checkout-card h2 { margin: 0; font-size: 27px; line-height: 1.25; font-weight: 650; letter-spacing: -.9px; }
-.card-intro { margin: 11px 0 27px; color: var(--muted); font-size: 12px; line-height: 1.8; max-width: 350px; }
-.plan-selector { min-width: 0; border: 0; margin: 0; padding: 0; }
-.plan-selector legend { padding: 0; margin-bottom: 12px; font-size: 12px; font-weight: 650; }
-.plan-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.plan-option { min-width: 0; padding: 17px 15px 15px; text-align: left; border: 1px solid #dce2eb; border-radius: 11px; background: var(--surface); color: var(--ink); transition: background 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
-.plan-option:hover:not(:disabled) { border-color: #9bb5f6; background: #f9fbff; }
-.plan-option[aria-pressed="true"] { border-color: var(--blue); background: var(--blue-soft); box-shadow: inset 0 0 0 1px var(--blue); }
-.plan-option[aria-pressed="true"]:hover:not(:disabled) { background: #eaf0ff; }
-.plan-option:disabled { opacity: .6; }
-.plan-option[aria-pressed="true"]:disabled { opacity: .85; }
-.plan-option-top { display: flex; justify-content: space-between; align-items: center; gap: 7px; }
-.plan-name { font-size: 12px; font-weight: 650; }
-.selection-dot { position: relative; width: 15px; height: 15px; border: 1px solid #cbd3e1; border-radius: 50%; flex-shrink: 0; }
-.plan-option[aria-pressed="true"] .selection-dot { border-color: var(--blue); background: var(--blue); }
-.plan-option[aria-pressed="true"] .selection-dot::after { content: ""; position: absolute; inset: 4px; background: white; border-radius: 50%; }
-.option-price { display: block; margin-top: 16px; font-size: 20px; line-height: 1.3; font-weight: 650; letter-spacing: -.7px; font-variant-numeric: tabular-nums; }
-.option-price > span { font-size: 10px; font-weight: 400; letter-spacing: 0; color: var(--muted); }
-.option-context { display: block; margin-top: 4px; font-size: 10px; color: var(--muted); }
+.card-intro { margin: 11px 0 18px; color: var(--muted); font-size: 12px; line-height: 1.8; max-width: 350px; }
 .status { margin: 12px 0; font-size: 11px; line-height: 1.7; color: var(--muted); overflow-wrap: anywhere; }
 .status:empty { display: none; }
+.plan-status { margin: 0; font-weight: 600; color: var(--ink); }
 .is-error { color: #b42336; }
 .status.is-error { padding: 10px 12px; border: 1px solid #f2d7da; border-radius: 8px; background: #fff7f8; }
 .checkout-divider { height: 1px; margin: 22px 0; background: var(--border); }
@@ -165,8 +149,6 @@ h1 { max-width: 540px; margin: 24px 0 20px; font-size: clamp(44px, 4.55vw, 64px)
   .hero-description { font-size: 14px; }
   .checkout-card { padding: 24px; }
   .checkout-card h2 { font-size: 25px; }
-  .plan-option { padding: 15px 12px; }
-  .option-price { font-size: 19px; }
   .summary-heading { flex-wrap: wrap; }
   .summary-price { font-size: 47px; letter-spacing: -2px; }
   .plan-caption { width: 100%; margin-top: -5px; }
@@ -193,8 +175,6 @@ h1 { max-width: 540px; margin: 24px 0 20px; font-size: clamp(44px, 4.55vw, 64px)
   .usage-note { padding: 16px 17px; }
   .checkout-card { padding: 27px 25px 24px; border-radius: 17px; }
   .checkout-card h2 { font-size: 28px; }
-  .plan-option { padding: 17px 15px 15px; }
-  .option-price { font-size: 22px; }
   .card-intro { max-width: 100%; }
   .continue-button { min-height: 52px; font-size: 13px; }
   .checkout-help { padding-top: 16px; }
@@ -205,10 +185,6 @@ h1 { max-width: 540px; margin: 24px 0 20px; font-size: clamp(44px, 4.55vw, 64px)
   .site-header, .checkout-layout, .site-footer { width: calc(100% - 32px); }
   .checkout-card { padding: 23px 19px; }
   .checkout-card h2 { font-size: 25px; }
-  .plan-options { gap: 9px; }
-  .plan-option { padding: 14px 11px; }
-  .option-price { font-size: 19px; }
-  .option-price > span { font-size: 9px; }
   .selected-plan > [data-summary-plan] { font-size: 22px; }
   .plan-caption { font-size: 10px; }
   .summary-price { font-size: 50px; }

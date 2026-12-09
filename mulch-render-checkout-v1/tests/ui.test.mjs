@@ -38,6 +38,8 @@ test('headline, exact selected price and disclosure render; no SDK request befor
     assert.equal(state.doc.querySelector('[data-continue]').disabled, true);
     assert.equal(state.captured.length, 0);
     assert.equal(state.doc.querySelector('script[data-mulch-whop-sdk]'), null);
+    assert.equal(state.doc.querySelector('[data-plan-select]'), null);
+    assert.ok(!state.doc.body.textContent.includes('Choose your monthly plan'));
   } finally { state.dom.window.close(); }
 });
 test('consent opens correct plan; repeat submit does not mount another checkout', async () => {
@@ -56,14 +58,13 @@ test('consent opens correct plan; repeat submit does not mount another checkout'
     open(state); await tick(); assert.equal(state.captured.length, 1);
   } finally { state.dom.window.close(); }
 });
-test('switching plans destroys mount and clears consent', async () => {
-  const state = await boot();
+test('plan query selects exact plan details without an inline plan picker', async () => {
+  const state = await boot('?plan=premium');
   try {
-    open(state); await tick();
-    state.doc.querySelector('[data-plan-select=premium]').click();
-    assert.equal(state.captured[0].destroyed, true);
-    assert.equal(state.doc.querySelector('[name=acknowledge]').checked, false);
+    assert.equal(state.doc.querySelector('[data-plan-select]'), null);
+    assert.equal(state.doc.querySelector('[data-summary-plan]').textContent, 'Premium');
     assert.equal(state.doc.querySelector('[data-summary-price]').textContent, '$250.00');
+    assert.equal(state.doc.querySelector('[data-plan-status]').textContent, 'Premium selected · $250.00 USD/month per store.');
   } finally { state.dom.window.close(); }
 });
 test('forged success return is unverified and cannot automatically open a new checkout', async () => {
@@ -101,13 +102,14 @@ test('SDK loading failure offers visible retry and no payment fallback', async (
     assert.equal(state.captured.length, 0);
   } finally { state.dom.window.close(); }
 });
-test('invalid plan link never opens payment until a real plan is selected', async () => {
+test('invalid plan link fails closed and never opens payment', async () => {
   const state = await boot('?plan=unknown');
   try {
     assert.equal(state.doc.querySelector('[data-continue]').disabled, true);
+    assert.equal(state.doc.querySelector('[data-plan-status]').textContent, '');
+    assert.ok(state.doc.querySelector('[data-whop-status]').classList.contains('is-error'));
+    open(state); await tick();
     assert.equal(state.captured.length, 0);
-    state.doc.querySelector('[data-plan-select=standard]').click(); open(state); await tick();
-    assert.equal(state.captured[0].options.plan, 'plan_GcWXKubnKvKib');
   } finally { state.dom.window.close(); }
 });
 
